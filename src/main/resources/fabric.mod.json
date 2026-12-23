@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "monochrome-api",
+	"version": "${version}",
+	"name": "Monochrome API",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/monochrome-api/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.ody.MonochromeAPI"
+		],
+		"client": [
+			"net.ody.client.MonochromeAPIClient"
+		],
+		"fabric-datagen": [
+			"net.ody.client.MonochromeAPIDataGenerator"
+		]
+	},
+	"mixins": [
+		"monochrome-api.mixins.json",
+		{
+			"config": "monochrome-api.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
